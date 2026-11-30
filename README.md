@@ -32,6 +32,8 @@ cd site && python3 -m http.server 8080
 
 ## Deploying it
 
+`main` is production and changes only through a pull request; the deploy runs after a merge that changes `site/`.
+
 The site is served by Caddy on a machine in my house. The deploy script copies the files, stamps each asset link with a hash of its contents so browsers pick up changes immediately, and then checks that the live page and every stamped asset return 200.
 
 ```bash

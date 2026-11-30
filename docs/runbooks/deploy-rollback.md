@@ -6,7 +6,7 @@ Last rehearsed: never (the deploy itself was last run 2026-11-07; the rollback b
 
 ## Preconditions
 
-- The SHA to deploy is on `main` (site paths ship straight to `main`; see CLAUDE.md) and the tree is clean: `git status -sb` shows `## main...origin/main`.
+- The SHA to deploy is on `main` (merged by pull request; see CLAUDE.md "How work ships") and the tree is clean: `git status -sb` shows `## main...origin/main`.
 - Relay tests and lint pass: `cd contact-relay && python -m pytest -p no:cacheprovider -q` and `python -m ruff check contact-relay scripts --no-cache`.
 - The inline theme script in `site/index.html`, `404.html` and `sent.html` still hashes to the CSP pin (`B/Lg1CTCd7lLGp9NoXqJXOWxw2axp951s1WKy6Qg6HI=`). Check:
   ```
@@ -26,7 +26,7 @@ python scripts/deploy.py
 
 What it does (`scripts/deploy.py`): renders `site/og.png` from the hero (1200x630, dark; skipped if fewer than 100 hero dots draw), copies every file and folder in `site/` to `C:/srv/beronilla.rodeo/site`, writes `index.html`, `404.html`, `sent.html` with `?v=<sha256[:10]>` on `style.css`, `app.js`, `favicon.svg` and `og.png`, moves `security.txt` Expires one year ahead, then smoke-tests the live root. It exits 1 if the smoke test fails. Caddy serves the docroot through a bind mount, so no reload or restart is needed.
 
-If `og.png` was re-rendered, `git status` shows it modified: commit it straight to `main` (it is a site path).
+If `og.png` was re-rendered, `git status` shows it modified: commit it on a branch and open a pull request; `main` changes only through a PR (see CLAUDE.md).
 
 ## Verify
 

@@ -23,7 +23,7 @@ The owner's personal portfolio site, https://beronilla.rodeo (`www` redirects to
 
 Recorded here so they are not re-asked. The date is when the owner took them.
 
-- **Ship site paths straight to `main` (2026-11-07).** `site/`, `contact-relay/`, `scripts/deploy.py`, `server-config/` only; everything else by PR. (source: handoff-central.md:11; beronilla_rodeo_hosting.md:68)
+- **`main` changes only through a pull request (2026-11-30).** Replaces the 2026-11-07 practice of pushing site paths directly to `main`. Paths in `risk_paths` (`.sdlc/factory.yml`) wait for the owner's Approve on the PR's latest commit; site changes ship without waiting and he is told on the PR after the deploy. See CLAUDE.md "How work ships".
 - **Cloudflare proxy is deliberate (2026-11-03).** The owner turned it on himself. Never touch Cloudflare settings. (source: beronilla_rodeo_hosting.md:34)
 - **Contact relay is not a plex-stack service (2026-11-03).** Its own compose project joining `media-net` as `contact-relay`, because plex-stack's CI asserts its service count and its own process owns runtime commits. The only plex-stack touch is the vhost route. (source: beronilla_rodeo_hosting.md:26)
 - **The owner's address never appears on the site (2026-11-03).** Hence the relay; replies go to the sender. (source: beronilla_rodeo_hosting.md:26)
