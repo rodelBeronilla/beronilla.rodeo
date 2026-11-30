@@ -15,6 +15,21 @@ jobs:
           if git grep -nE '(AKIA[0-9A-Z]{16}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----|ghp_[A-Za-z0-9]{36})' -- . ':!.github/workflows/ci.yml'; then
             echo "Possible secret committed"; exit 1
           fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test tools
+        run: python -m pip install pytest ruff pyyaml
+      - name: Lint (ruff)
+        run: ruff check contact-relay scripts
+      - name: Test contact-relay (pytest)
+        working-directory: contact-relay
+        run: python -m pytest -q
+      - name: Test scripts (pytest)
+        working-directory: scripts
+        run: python -m pytest -q
+      - name: CSP hash matches the inline theme script
+        run: python scripts/check_csp_hash.py
       - name: Validate workflow YAML
         run: |
           for f in .github/workflows/*.yml; do
