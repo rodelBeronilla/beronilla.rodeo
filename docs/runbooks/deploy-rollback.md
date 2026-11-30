@@ -2,7 +2,7 @@
 
 The exact commands. Deploy ONLY with `python scripts/deploy.py`; there is no other supported path (source: handoff-central.md:12,59). Rehearsed once to reach L2; record the rehearsal date here and in `.sdlc/factory.yml`.
 
-Last rehearsed: never (the deploy itself was last run 2026-11-07; the rollback below has not been rehearsed).
+Last rehearsed: 2026-11-30, through the factory's deploy job. The drill ran three steps: deploy `a835bef` with `python scripts/deploy.py`, roll back to `c1a8707`, deploy `a835bef` again. This covers the site only, not the relay.
 
 ## Preconditions
 
