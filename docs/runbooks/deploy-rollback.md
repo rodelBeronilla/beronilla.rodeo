@@ -51,7 +51,7 @@ python ../rollback-<sha>/scripts/deploy.py
 git worktree remove --force ../rollback-<sha>
 ```
 
-`deploy.py` deploys the `site/` next to the copy of the script that runs, so this deploys exactly that commit's files. Then revert the bad commit on `main` (`git revert <bad-sha>`, push with the CLAUDE.md recipe) so the next deploy does not bring it back. Files that exist only in the newer deploy stay in the docroot (copy never deletes); remove them by hand only if they cause harm.
+`deploy.py` deploys the `site/` next to the copy of the script that runs, so this deploys exactly that commit's files. Then revert the bad commit on a branch (`git revert <bad-sha>`) and open a pull request, per CLAUDE.md "How work ships"; never push to `main` directly. The rollback above may be deployed before that revert PR merges, but the PR must still merge so the next deploy does not bring the bad commit back. Files that exist only in the newer deploy stay in the docroot (copy never deletes); remove them by hand only if they cause harm.
 
 How to find the previous SHA: `git log --oneline -- site` (the deployed `app.js?v=` stamp equals the first 10 hex chars of `sha256(site/app.js)` at the deployed commit).
 
@@ -69,7 +69,9 @@ Rollback (the gitignored `.env` stays in `contact-relay/`, so roll back in place
 ```
 git checkout <previous-sha> -- contact-relay/server.py contact-relay/Dockerfile contact-relay/compose.yaml
 cd contact-relay && docker compose up -d --build
-# then commit the revert on main with the CLAUDE.md push recipe
+# then revert on a branch and open a PR (CLAUDE.md "How work ships"); never push to main.
+# The rollback above may run before the revert PR merges; the PR must still merge.
+# The deploy job does not roll out the relay, so the owner rebuilds it after the merge.
 ```
 
 Rehearsed: never.
