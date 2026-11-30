@@ -6,12 +6,15 @@ Read first: `.sdlc/pillars.md` (what wins), `.sdlc/state.md` (decisions in force
 
 ## How work ships
 
-- `main` is production. It is not branch-protected today (whether it should be is an owner question in `.sdlc/state.md`). There is no `preprod` branch and no preview deploy.
-- Exception, by the owner's choice: the site paths (`site/`, `contact-relay/`, `scripts/deploy.py`, `server-config/`) ship straight to `main`. Push with `git pull -q --rebase origin main && git push -q origin HEAD:main` (the remote carries Dependabot commits). (source: handoff-central.md:11, beronilla_rodeo_hosting.md:82, 2026-11-07)
-- Everything else (`CLAUDE.md`, `.sdlc/`, `.github/`, `docs/`): an issue, a branch `ai/<feat|fix|refactor>/<issue#>-short-name`, a PR to `main` that says `Closes #N` and carries a `release:*` label. `CLAUDE.md`, `.sdlc/`, `.claude/` and `.github/workflows/` are Guarded (`.sdlc/factory.yml` `risk_paths`). The owner merges every PR; agents never merge.
+Decided by the owner on 2026-11-30. This replaces the 2026-11-07 practice of pushing site paths straight to `main`.
+
+- `main` is production and changes only through a pull request. There is no `preprod` branch and no preview deploy.
+- Work starts from an issue that says what must be true afterwards and how it is checked. When the owner labels it `go`, the factory builds it on a branch `ai/<type>/<issue#>-short-name`, runs the checks in `.sdlc/factory.yml`, and opens a PR that says `Closes #N` and carries a `release:*` label. A separate review run, which did not write the change, approves or blocks it.
+- **Merge rule.** The factory merges a PR once the checks and the review are green, unless it touches a path listed under `risk_paths` in `.sdlc/factory.yml` (this file, `.sdlc/`, `.claude/`, `.github/`, `server-config/`, `scripts/deploy.py`, the relay's compose file and Dockerfile). Those wait for the owner's Approve review on the PR's latest commit; the factory then merges. A session working by hand opens a PR and does not merge it.
+- Every site change ships without waiting for the owner, and he is told on the PR after it is deployed.
 - Commits: `type(scope): description`.
-- Deploy the site ONLY with `python scripts/deploy.py`, exactly as in `docs/runbooks/deploy-rollback.md`. It renders `og.png`, copies `site/`, stamps `?v=<hash>` on assets, refreshes `security.txt` Expires and smoke-tests the live root.
-- The relay ships with `docker compose up -d --build` from `contact-relay/` (same runbook).
+- Deploy the site ONLY with `python scripts/deploy.py`, exactly as in `docs/runbooks/deploy-rollback.md`. It renders `og.png`, copies `site/`, stamps `?v=<hash>` on assets, refreshes `security.txt` Expires and smoke-tests the live root. The factory's deploy job runs it from a clean checkout after a merge that changes `site/`, checks the live URLs, and deploys the previous commit again if the check fails.
+- The relay ships with `docker compose up -d --build` from `contact-relay/` (same runbook). The deploy job does not do this yet: a merged relay change is rolled out by the owner.
 - Track work as GitHub issues, each with a priority label (`P0-critical` ... `P3-low`) and a risk class (Low, Visible, Guarded, Destructive).
 
 ## Do not

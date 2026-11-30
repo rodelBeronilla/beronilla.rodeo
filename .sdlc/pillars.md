@@ -43,6 +43,6 @@ Reviewed every Monday.
 
 ## Working rules
 
-- **Merge:** TBD until the owner picks option (a) protection real or (b) agent merges by policy (#16). Today: site paths go straight to `main` by his choice; Guarded paths (`.sdlc/factory.yml` `risk_paths`) are merged by the owner.
+- **Merge:** the factory merges on green checks and an approving review; a change to a Guarded path (`.sdlc/factory.yml` `risk_paths`) waits for the owner's Approve review on the latest commit (owner, 2026-11-30; closes #16).
 - **Delegation:** subagents follow CLAUDE.md, including the browser rules.
 - **Cost:** free tiers and the home machine only. Anything paid (a Cloudflare plan, an uptime service) is the owner's decision. (source: beronilla_rodeo_hosting.md:67, "only if free")

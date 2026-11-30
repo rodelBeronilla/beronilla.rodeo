@@ -72,7 +72,6 @@ The factory pilot (GateForge M3) runs here first. Rescue to L2 in this order (ga
 - Confirm the analytics beacon is off and the footer wording, since 2026-11-03. (#8)
 - His word to run the outage test after #6. (#9)
 - Docroot ACL change. (#5)
-- Branch protection vs direct-to-main for the factory pilot. (#16)
 - Content questions (Experience rotations and months, Interests labels). (#14, #15)
 - Registrar and domain expiry; whether the origin is reachable directly; which uptime service. TBD (questions in the knowledge PR).
 
